@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Sensibilidade FF</title>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        background:#0f172a;
+        font-family:Arial;
+        color:white;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .painel{
+        width:340px;
+        background:#111827;
+        border:2px solid #00bfff;
+        border-radius:20px;
+        padding:20px;
+        box-shadow:0 0 20px #00bfff55;
+    }
+
+    h1{
+        text-align:center;
+        color:#00bfff;
+        margin-bottom:20px;
+    }
+
+    .resultado{
+        background:#1e293b;
+        border-radius:15px;
+        padding:15px;
+        margin-top:15px;
+    }
+
+    button{
+        width:100%;
+        padding:14px;
+        border:none;
+        border-radius:12px;
+        background:#00bfff;
+        color:white;
+        font-size:17px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#0099cc;
+    }
+
+    p{
+        margin:8px 0;
+        font-size:16px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="painel">
+    <h1>GERADOR DE SENSI</h1>
+
+    <button onclick="gerarSensi()">
+        GERAR SENSIBILIDADE
+    </button>
+
+    <div class="resultado" id="resultado">
+        <p>Sua sensibilidade aparecerá aqui...</p>
+    </div>
+</div>
+
+<script>
+
+function random(min,max){
+    return Math.floor(Math.random() * (max-min+1)) + min;
+}
+
+function gerarSensi(){
+
+    let geral = random(80,100);
+    let redDot = random(70,100);
+    let mira2x = random(60,95);
+    let mira4x = random(50,85);
+    let awm = random(10,50);
+    let dpi = random(400,800);
+
+    document.getElementById("resultado").innerHTML = `
+        <p>🎯 Geral: <b>${geral}</b></p>
+        <p>🔴 Red Dot: <b>${redDot}</b></p>
+        <p>🔭 Mira 2x: <b>${mira2x}</b></p>
+        <p>📌 Mira 4x: <b>${mira4x}</b></p>
+        <p>💥 AWM: <b>${awm}</b></p>
+        <p>⚡ DPI: <b>${dpi}</b></p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
